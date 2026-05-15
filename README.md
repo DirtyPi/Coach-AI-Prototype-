@@ -30,7 +30,7 @@ report screen without going through the simulated processing.
 The fastest path to a public URL:
 
 1. Push this folder to a new GitHub repo.
-2. Go to <https://vercel.com/new>, import the repo, accept the defaults
+2. Go to <https://coach-ai-prototype.vercel.app>, import the repo, accept the defaults
    (framework is auto-detected as Next.js).
 3. Click **Deploy**. You'll have a public `.vercel.app` URL in ~2 minutes.
 
@@ -137,24 +137,3 @@ coach-ai-prototype/
 
 ---
 
-## What I would build next
-
-The brief explicitly asks for thoughts on what to add and what to avoid.
-The short answer lives in `NEXT-STEPS.md` at the repository root, but in
-order of priority:
-
-1. **Real upload to object storage** (Vercel Blob or S3) with resumable
-   chunked uploads. Today the file genuinely doesn't leave the browser —
-   for a real product it has to.
-2. **Server-side session persistence**. Today an in-flight session lives
-   in memory and is lost on refresh. The next step is a `sessions`
-   database table keyed by job ID with periodic state writes, so a coach
-   can close the tab and come back to a "still working / completed" view.
-3. **Authentication and a session library**. Coaches need a history of
-   their evaluations and a per-coach progression view across sessions
-   ("you've moved from Foundation to Practitioner on Contracting").
-4. **The actual AI pipeline**. The integration guide describes the
-   shape; the notebook contains the prompts. Connect them.
-
-What I would *not* build in the first version is in the write-up
-accompanying this submission.
